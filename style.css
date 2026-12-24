@@ -134,3 +134,6 @@ html[lang=ar] .hrole{font-family:Cairo}
 
 .cgo{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
 .cgo:hover{background:var(--navy2)}
+
+.tch{display:block;margin-top:8px;font-size:12px;color:#6b7c88;text-decoration:underline}
+.tch:hover{color:var(--navy)}

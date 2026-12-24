@@ -25,7 +25,7 @@ bio_sub:"Comprendre le vivant, mécanisme par mécanisme",bio_intro:"BioMécanis
 rub:["Biologie cellulaire et moléculaire","Physiologie","Immunologie","Pharmacologie","Biochimie et métabolisme","Phytochimie et produits naturels","Techniques d’analyse et d’extraction","Science et formulation des aliments"],
 h_title:"Santé & Nutrition",h_sub:"Des vidéos courtes en darija et en français sur la nutrition et la santé.",h_disc:"Contenus éducatifs : ils ne remplacent pas un avis médical.",watch:"Voir sur YouTube",yt:"Chaîne YouTube",
 m_title:"Médias",m_sub:"Interviews et échanges scientifiques sur les plantes médicinales.",
-t_title:"Enseignement",t_sub:"Cours et ressources pédagogiques.",tsoon:"Supports de cours bientôt disponibles",tgo:"Accéder au cours sur Google Classroom",
+t_title:"Enseignement",t_sub:"Cours et ressources pédagogiques.",tsoon:"Supports de cours bientôt disponibles",tgo:"Accéder au cours sur Google Classroom",tteach:"Espace enseignant",
 courses:["Techniques d’analyse","Pharmacologie générale","Phytochimie biomédicale et pharmaceutique","Bioprospection marine et molécules bioactives","Conception et formulation des aliments"],
 c_title:"Contact",c_sub:"Pour une collaboration de recherche, un échange académique ou une question pédagogique, écrivez à l’adresse ci-dessous en décrivant brièvement votre projet et votre affiliation.",c_copy:"Copier l’e-mail",c_done:"Copié",
 foot:"© 2026 Smail Aazza, PhD — Faculté des Sciences Appliquées de Nador, Université Mohammed Premier. Tous droits réservés."},
@@ -52,7 +52,7 @@ bio_sub:"Understanding life, mechanism by mechanism",bio_intro:"BioMécanismes b
 rub:["Cell and molecular biology","Physiology","Immunology","Pharmacology","Biochemistry and metabolism","Phytochemistry and natural products","Analytical and extraction techniques","Food science and formulation"],
 h_title:"Health & Nutrition",h_sub:"Short videos in Moroccan Arabic (darija) and French on nutrition and health.",h_disc:"Educational content: it does not replace medical advice.",watch:"Watch on YouTube",yt:"YouTube channel",
 m_title:"Media",m_sub:"Interviews and scientific discussions on medicinal plants.",
-t_title:"Teaching",t_sub:"Courses and teaching resources.",tsoon:"Course materials coming soon",tgo:"Open the course on Google Classroom",
+t_title:"Teaching",t_sub:"Courses and teaching resources.",tsoon:"Course materials coming soon",tgo:"Open the course on Google Classroom",tteach:"Teacher access",
 courses:["Analytical techniques","General pharmacology","Biomedical and pharmaceutical phytochemistry","Marine bioprospecting and bioactive molecules","Food design and formulation"],
 c_title:"Contact",c_sub:"For research collaboration, academic exchanges or teaching-related enquiries, please write to the address below with a short description of your project and your institutional affiliation.",c_copy:"Copy email",c_done:"Copied",
 foot:"© 2026 Smail Aazza, PhD — Faculty of Applied Sciences of Nador, Mohammed First University. All rights reserved."},
@@ -79,7 +79,7 @@ bio_sub:"فهم الحياة، آلية بعد آلية",bio_intro:"يجمع Bio
 rub:["البيولوجيا الخلوية والجزيئية","الفيزيولوجيا","المناعة","علم الأدوية","الكيمياء الحيوية والأيض","الكيمياء النباتية والمنتجات الطبيعية","تقنيات التحليل والاستخلاص","علوم الأغذية وتركيبها"],
 h_title:"الصحة والتغذية",h_sub:"فيديوهات قصيرة بالدارجة والفرنسية عن التغذية والصحة.",h_disc:"محتوى تعليمي: لا يغني عن الاستشارة الطبية.",watch:"شاهد على يوتيوب",yt:"قناة يوتيوب",
 m_title:"الإعلام",m_sub:"حوارات ونقاشات علمية حول النباتات الطبية.",
-t_title:"التدريس",t_sub:"دروس وموارد تعليمية.",tsoon:"ستتوفر مواد الدروس قريبًا",tgo:"الدخول إلى الدرس على Google Classroom",
+t_title:"التدريس",t_sub:"دروس وموارد تعليمية.",tsoon:"ستتوفر مواد الدروس قريبًا",tgo:"الدخول إلى الدرس على Google Classroom",tteach:"فضاء الأستاذ",
 courses:["تقنيات التحليل","علم الأدوية العام","الكيمياء النباتية الطبية والصيدلانية","الاستكشاف الحيوي البحري والجزيئات النشطة","تصميم الأغذية وتركيبها"],
 c_title:"تواصل",c_sub:"للتعاون البحثي أو التبادل الأكاديمي أو الاستفسارات التعليمية، يرجى الكتابة إلى العنوان أدناه مع وصف موجز لمشروعكم وانتمائكم المؤسسي.",c_copy:"نسخ البريد الإلكتروني",c_done:"تم النسخ",
 foot:"© 2026 إسماعيل عزّى، دكتوراه — كلية العلوم التطبيقية بالناظور، جامعة محمد الأول. جميع الحقوق محفوظة."},
@@ -106,7 +106,7 @@ bio_sub:"Compreender a vida, mecanismo a mecanismo",bio_intro:"O BioMécanismes 
 rub:["Biologia celular e molecular","Fisiologia","Imunologia","Farmacologia","Bioquímica e metabolismo","Fitoquímica e produtos naturais","Técnicas de análise e extração","Ciência e formulação dos alimentos"],
 h_title:"Saúde e Nutrição",h_sub:"Vídeos curtos em árabe marroquino (darija) e francês sobre nutrição e saúde.",h_disc:"Conteúdo educativo: não substitui aconselhamento médico.",watch:"Ver no YouTube",yt:"Canal do YouTube",
 m_title:"Media",m_sub:"Entrevistas e debates científicos sobre plantas medicinais.",
-t_title:"Ensino",t_sub:"Cursos e recursos pedagógicos.",tsoon:"Materiais de curso em breve",tgo:"Aceder ao curso no Google Classroom",
+t_title:"Ensino",t_sub:"Cursos e recursos pedagógicos.",tsoon:"Materiais de curso em breve",tgo:"Aceder ao curso no Google Classroom",tteach:"Área do docente",
 courses:["Técnicas de análise","Farmacologia geral","Fitoquímica biomédica e farmacêutica","Bioprospeção marinha e moléculas bioativas","Conceção e formulação de alimentos"],
 c_title:"Contacto",c_sub:"Para colaboração científica, intercâmbio académico ou questões de ensino, escreva para o endereço abaixo com uma breve descrição do projeto e da afiliação institucional.",c_copy:"Copiar e-mail",c_done:"Copiado",
 foot:"© 2026 Smail Aazza, PhD — Faculdade de Ciências Aplicadas de Nador, Universidade Mohammed Premier. Todos os direitos reservados."}
@@ -143,7 +143,7 @@ function setLang(l){
  $('#sel').innerHTML=t.sel.map(x=>'<li>'+esc(x)+'</li>').join('');
  $('#bio').innerHTML=t.rub.map(x=>'<div class="tile"><b>'+esc(x)+'</b><span class="badge">'+t.soon+'</span></div>').join('');
  const CL={3:'https://classroom.google.com/c/OTAzMzQ3MTc2MDM1?cjc=rdq3pwnk',1:'https://classroom.google.com/c/OTA0MTI5MTc0ODI2?cjc=rgllpow5',2:'https://classroom.google.com/c/OTA0MTY4NTgyNzk2?cjc=4eyhnt7p',4:'https://classroom.google.com/c/ODgzOTMwOTMxMzQy?cjc=luizgcqb'};
- $('#courses').innerHTML=t.courses.map((x,i)=>'<div class="tile"><b>'+esc(x)+'</b>'+(CL[i]?'<a class="cgo" href="'+CL[i]+'" target="_blank" rel="noopener">'+t.tgo+' →</a>':'<span class="badge">'+t.tsoon+'</span>')+'</div>').join('');
+ $('#courses').innerHTML=t.courses.map((x,i)=>'<div class="tile"><b>'+esc(x)+'</b>'+(CL[i]?'<a class="cgo" href="'+CL[i]+'" target="_blank" rel="noopener">'+t.tgo+' →</a><a class="tch" href="'+CL[i].split('?')[0]+'?authuser=s.aazza%40ump.ac.ma" target="_blank" rel="noopener">'+t.tteach+'</a>':'<span class="badge">'+t.tsoon+'</span>')+'</div>').join('');
  $('#shorts').innerHTML=VID.shorts.map(v=>vcard(v,t)).join('');
  $('#medias').innerHTML=VID.media.map(v=>'<div class="mv"><div class="mf" data-id="'+v[0]+'" data-t="'+esc(v[1])+'" role="button" tabindex="0" aria-label="'+esc(v[1])+'" style="background-image:linear-gradient(rgba(11,58,91,.25),rgba(11,58,91,.25)),url(https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg)"><span class="pb"></span></div><div class="vt" dir="auto">'+esc(v[1])+'</div><a class="vw" href="https://www.youtube.com/watch?v='+v[0]+'" target="_blank" rel="noopener">'+t.watch+' →</a></div>').join('');
  document.querySelectorAll('#medias .mf').forEach(el=>{const go=()=>{el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+el.dataset.id+'?autoplay=1&rel=0" title="'+el.dataset.t+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';el.style.backgroundImage='none';el.onclick=null};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
