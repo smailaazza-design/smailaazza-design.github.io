@@ -123,3 +123,14 @@ footer{background:#07263c;color:#9db8cb;font-size:13px;padding:20px 0;text-align
 .mv .vt{font-weight:600;margin:12px 0 6px;line-height:1.4}
 .mv .vw{color:var(--sky2,#1b8fc4);font-size:.9rem;font-weight:600}
 @media (max-width:900px){.mgrid{grid-template-columns:1fr}}
+
+.hrole{font-size:clamp(16px,1.7vw,20px);font-weight:600;color:#8fd3f4;margin:6px 0 18px;line-height:1.4}
+html[lang=ar] .hrole{font-family:Cairo}
+
+.play,.mf{background-size:cover;background-position:center}
+.mf{cursor:pointer;display:grid;place-items:center}
+.mf .pb{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);position:relative;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.mf .pb:after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #0b3a5b}
+
+.cgo{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
+.cgo:hover{background:var(--navy2)}
