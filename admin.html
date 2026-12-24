@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration du site — Smail AAZZA</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com; connect-src 'self' https://api.github.com https://api.crossref.org; frame-src 'self' https://www.instagram.com https://www.youtube-nocookie.com; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="photo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@500;600&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b3a5b;--navy2:#0d4a73;--sky:#bfe3fa;--bg:#f4f9fd;--ink:#14212b;--mute:#52636f;--line:#cfdfea;--red:#a3271f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25;margin:0;color:var(--navy);font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #9db4c4;border-radius:8px;background:#fff}
+textarea{resize:vertical;min-height:46px}
+:focus-visible{outline:3px solid #2f9ac9;outline-offset:2px}
+label,.lab{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+.b{padding:10px 16px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+.b:hover{background:#e8f3fb}.b.p{background:var(--navy);color:#fff}.b.p:hover{background:var(--navy2)}
+.b:disabled{opacity:.5;cursor:default}.b.s{padding:6px 11px;font-size:14px}.b.d{border-color:#d9a5a1;color:var(--red)}
+.note{background:#fff8e6;border:1px solid #ecd596;border-radius:8px;padding:12px 14px;font-size:14.5px;margin:0 0 18px}
+.msg{border-radius:8px;padding:11px 14px;margin:0 0 16px;font-size:15px;background:#e4f3e8;border:1px solid #a9d3b4}
+.msg.err{background:#fcebea;border-color:#e6b3af;color:#7d1c15}
+.msg:empty{display:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.box{width:100%;max-width:480px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px}
+.logo{width:92px;height:92px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font:600 34px "Source Serif 4",Georgia,serif}
+.box h1{text-align:center;font-size:27px}.who{text-align:center;color:var(--mute);margin:4px 0 22px}
+.f{margin-bottom:16px}.box .b{width:100%;margin-bottom:10px}
+.box ol{padding-left:20px;margin:0 0 18px;font-size:15px}.box li{margin-bottom:7px}
+.hint{font-size:13.5px;color:var(--mute);margin:5px 0 0}
+.lk{background:none;border:0;color:var(--navy2);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:14.5px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .in{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header strong{font:600 19px "Source Serif 4",Georgia,serif;margin-right:auto}
+header .b{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}header .b:hover{background:rgba(255,255,255,.14)}
+header .b.p{background:#fff;color:var(--navy);border-color:#fff}header .b.p:hover{background:var(--sky)}
+#etat{font-size:14px;color:var(--sky)}
+.tabs{background:#fff;border-bottom:1px solid var(--line)}
+.tabs div{max-width:1080px;margin:auto;padding:0 12px;display:flex;overflow-x:auto}
+.tabs button{border:0;background:none;padding:13px 12px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--navy)}
+main{max-width:1080px;margin:auto;padding:26px 20px 80px}
+main>h2{font-size:25px;margin-bottom:4px}.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.g{flex:1 1 220px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.lg{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}.lg .b[aria-pressed=true]{background:var(--navy);color:#fff}
+.it{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.it img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--navy);flex:none}
+.it .g{flex:1;min-width:0;overflow-wrap:anywhere}.it .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sm{font-size:14px;color:var(--mute)}
+.ph{width:200px;height:200px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:12px}
+dialog{border:0;padding:0;border-radius:12px;width:min(1200px,96vw);height:92vh;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(7,38,60,.6)}
+dialog[open]{display:flex;flex-direction:column}dialog .row{padding:10px 14px;border-bottom:1px solid var(--line)}
+dialog select{width:auto}dialog iframe{flex:1;width:100%;border:0}
+@media(max-width:600px){.it{flex-wrap:wrap}.it .ac{width:100%;justify-content:flex-start}.box{padding:26px 18px}}
+@media print{body{display:none}}
+</style></head><body>
+
+<div class="login" id="login"><div class="box">
+<div class="logo" aria-hidden="true">SA</div>
+<h1>Administration du site</h1><p class="who">Pr. Smail AAZZA</p>
+<div class="msg" id="lmsg" role="status"></div>
+
+<form id="fin" hidden>
+<div class="f"><label for="em">Adresse e-mail</label><input id="em" type="email" autocomplete="username" required value="s.aazza@ump.ac.ma"></div>
+<div class="f"><label for="co">Code d’accès</label><input id="co" type="password" autocomplete="current-password" required></div>
+<button class="b p" id="bin">Se connecter</button>
+<button type="button" class="lk" id="reset">Code oublié ou nouvelle clé GitHub</button>
+</form>
+
+<form id="fact" hidden>
+<div class="note">Le code d’accès n’est pas encore activé sur cet appareil. L’activation se fait une seule fois par appareil.</div>
+<ol>
+<li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé GitHub</a>, avec le compte <b>smailaazza-design</b>.</li>
+<li>Donnez un nom à la clé, par exemple « Administration », et choisissez sa durée (<b>Expiration</b>).</li>
+<li>Dans <b>Repository access</b>, choisissez <b>Only select repositories</b>, puis <b>smailaazza-design.github.io</b>.</li>
+<li>Dans <b>Permissions</b>, ajoutez <b>Contents</b> et mettez <b>Read and write</b>.</li>
+<li>Créez la clé, copiez-la et collez-la ici.</li>
+</ol>
+<div class="f"><label for="ke">Clé GitHub</label><input id="ke" type="password" autocomplete="off" required placeholder="github_pat_…"></div>
+<div class="f"><label for="e2">Adresse e-mail</label><input id="e2" type="email" autocomplete="username" required value="s.aazza@ump.ac.ma"></div>
+<div class="f"><label for="c1">Choisissez un code d’accès</label><input id="c1" type="password" autocomplete="new-password" minlength="12" required><p class="hint">12 caractères au minimum. Une courte phrase est plus facile à retenir.</p></div>
+<div class="f"><label for="c2">Répétez le code</label><input id="c2" type="password" autocomplete="new-password" required></div>
+<button class="b p" id="bact">Activer et se connecter</button>
+<button type="button" class="lk" id="back" hidden>Revenir à la connexion</button>
+<p class="hint">N’envoyez jamais cette clé ni ce code à quelqu’un. La clé reste sur cet appareil, chiffrée avec votre code. N’activez pas la page sur un ordinateur partagé.</p>
+</form>
+</div></div>
+
+<div id="app" hidden>
+<header><div class="in"><strong>Administration du site</strong><span id="etat" role="status"></span>
+<button class="b s" id="bprev">Aperçu</button><button class="b s p" id="bpub">Publier</button><button class="b s" id="bout">Se déconnecter</button></div></header>
+<div class="tabs"><div role="tablist" id="tabs"></div></div>
+<main><div class="msg" id="msg" role="status"></div><div id="view"></div></main>
+</div>
+
+<dialog id="dlg" aria-label="Aperçu du site"><div class="row"><label for="pg" style="margin:0">Aperçu avant publication</label><select id="pg"></select><button class="b s" id="dx" style="margin-left:auto">Fermer</button></div><iframe id="pf" title="Aperçu du site" sandbox="allow-scripts"></iframe></dialog>
+
+<script>
+'use strict';
+if(window.top!==window.self)document.documentElement.remove();
+const REPO='smailaazza-design/smailaazza-design.github.io',API='https://api.github.com/repos/'+REPO,BR='main';
+const BOX='admin.cle',DRAFT='admin.brouillon',ITER=600000;
+const LG={fr:'Français',en:'English',ar:'العربية',pt:'Português'};
+const PAGES={'index.html':'Accueil','about.html':'À propos','research.html':'Recherche','publications.html':'Publications','biomecanismes.html':'BioMécanismes','sante.html':'Santé et Nutrition','teaching.html':'Enseignement','contact.html':'Contact'};
+const RE=/^const CONTENU=(.*);$/m;
+const id=x=>document.getElementById(x);
+let token='',src='',sha='',C=null,base='',photos={},lang='fr',tab='textes',busy=false,pq='',pn=20;
+
+/* outils */
+function el(t,a,...k){const e=document.createElement(t);for(const n in a||{}){const v=a[n];if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n in e&&n!=='list')e[n]=v;else e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null));return e}
+let nf=0;
+function field(l,val,set,o={}){const i='f'+(++nf),long=o.long||String(val).length>70;
+ const e=el(long?'textarea':'input',{id:i,value:val,dir:o.dir||'auto'});if(long)e.rows=Math.min(9,Math.max(2,Math.ceil(String(val).length/85)));
+ if(o.type)e.type=o.type;if(o.ph)e.placeholder=o.ph;
+ e.addEventListener('input',()=>{set(e.value);changed()});
+ return el('div',{className:'f g'},el('label',{htmlFor:i},l),e)}
+const btn=(t,f,c='')=>el('button',{type:'button',className:'b s '+c,onclick:f},t);
+function say(t,err){const m=id('msg');m.className='msg'+(err?' err':'');m.textContent=t||'';if(t)scrollTo({top:0})}
+function lsay(t,err){const m=id('lmsg');m.className='msg'+(err?' err':'');m.textContent=t||''}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const enc=s=>new TextEncoder().encode(s),dec=u=>new TextDecoder().decode(u);
+
+/* accès : la clé GitHub est chiffrée avec l'e-mail et le code */
+async function derive(mail,code,salt,it){const k=await crypto.subtle.importKey('raw',enc(mail.trim().toLowerCase()+'\n'+code),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lock(mail,code,key){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const d=await crypto.subtle.encrypt({name:'AES-GCM',iv},await derive(mail,code,salt,ITER),enc(key));
+ localStorage.setItem(BOX,JSON.stringify({it:ITER,salt:b64(salt),iv:b64(iv),d:b64(new Uint8Array(d))}))}
+async function unlock(mail,code){const o=JSON.parse(localStorage.getItem(BOX));
+ return dec(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(o.iv)},await derive(mail,code,ub64(o.salt),o.it),ub64(o.d)))}
+
+class GH extends Error{constructor(s,m){super(m);this.s=s}}
+async function gh(p,o={}){let r;
+ try{r=await fetch(API+p,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.body?{'Content-Type':'application/json'}:{})}})}
+ catch(e){throw new GH(0,'Connexion impossible. Vérifiez votre accès à Internet, puis réessayez.')}
+ if(r.ok)return r.json();
+ throw new GH(r.status,r.status===401?'La clé GitHub n’est plus valable (expirée ou supprimée). Déconnectez-vous, puis choisissez « Code oublié ou nouvelle clé GitHub ».'
+  :r.status===403||r.status===404?'GitHub refuse l’accès. Vérifiez que la clé concerne le dépôt smailaazza-design.github.io avec Contents : Read and write.'
+  :r.status===409||r.status===422?'Le site a été modifié ailleurs entre-temps. Rien n’a été écrasé.':'GitHub a répondu par une erreur ('+r.status+'). Réessayez plus tard.')}
+function parse(s){const m=s.match(RE);if(!m)throw Error('Le fichier app.js en ligne n’est pas compatible avec cette page. Déposez la version de app.js fournie avec admin.html.');return JSON.parse(m[1])}
+async function getApp(ref){const f=await gh('/contents/app.js?ref='+(ref||BR));return{sha:f.sha,src:dec(ub64(f.content))}}
+function build(s,c){const j=JSON.stringify(c).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');return s.replace(RE,()=>'const CONTENU='+j+';')}
+
+async function open(){const a=await getApp();C=parse(a.src);src=a.src;sha=a.sha;base=JSON.stringify(C);photos={};
+ let note='';try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');
+  if(d&&d.sha===sha){C=d.c;note='Vos modifications non publiées ont été retrouvées.'}
+  else if(d){localStorage.removeItem(DRAFT);note='Un ancien brouillon a été supprimé, car le site a changé depuis.'}}catch(e){}
+ id('login').hidden=true;id('app').hidden=false;id('co').value='';changed();show('textes');say(note)}
+function showLogin(){const has=!!localStorage.getItem(BOX);id('app').hidden=true;id('login').hidden=false;id('fin').hidden=!has;id('fact').hidden=has;id('back').hidden=true}
+async function guard(b,t,f){if(busy)return;busy=true;const o=b.textContent;b.disabled=true;b.textContent=t;try{await f()}finally{busy=false;b.disabled=false;b.textContent=o}}
+
+id('fin').onsubmit=e=>{e.preventDefault();guard(id('bin'),'Connexion…',async()=>{lsay('');
+ try{token=await unlock(id('em').value,id('co').value)}catch(x){lsay('E-mail ou code d’accès incorrect.',1);return}
+ try{await open()}catch(x){token='';lsay(x.message,1)}})};
+id('fact').onsubmit=e=>{e.preventDefault();lsay('');if(id('c1').value!==id('c2').value){lsay('Les deux codes sont différents.',1);return}
+ guard(id('bact'),'Vérification…',async()=>{token=id('ke').value.trim();
+ try{parse((await getApp()).src);
+  await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:'test',encoding:'utf-8'})}); /* vérifie le droit d'écriture sans modifier le site */
+  await lock(id('e2').value,id('c1').value,token);id('em').value=id('e2').value;for(const x of['ke','c1','c2'])id(x).value='';await open()}
+ catch(x){token='';lsay(x.s===401?'Cette clé GitHub n’est pas valable. Copiez-la à nouveau depuis GitHub.':x.message,1)}})};
+id('reset').onclick=()=>{lsay('');id('fin').hidden=true;id('fact').hidden=false;id('back').hidden=false};
+id('back').onclick=()=>{lsay('');showLogin()};
+id('bout').onclick=()=>{if(Object.keys(photos).length&&!confirm('Les nouvelles photos non publiées seront perdues. Se déconnecter ?'))return;token='';C=null;photos={};id('view').replaceChildren();lsay('');showLogin()};
+
+/* état et brouillon */
+const dirty=()=>!!C&&(JSON.stringify(C)!==base||Object.keys(photos).length>0);
+let dt;function changed(){const d=dirty();id('etat').textContent=d?'Modifications non publiées':'Tout est publié';id('bpub').disabled=!d;
+ clearTimeout(dt);dt=setTimeout(()=>{if(!C)return;try{JSON.stringify(C)!==base?localStorage.setItem(DRAFT,JSON.stringify({sha,c:C})):localStorage.removeItem(DRAFT)}catch(e){}},300)}
+addEventListener('beforeunload',e=>{if(dirty())e.preventDefault()});
+
+function check(){for(const l in LG){const n=C.T[l].courses.findIndex(x=>!x.trim());if(n>=0)return'Cours '+(n+1)+' : le nom manque en '+LG[l]+'.'}
+ const k=C.CL.findIndex(x=>x&&!/^https:\/\/\S+$/.test(x));if(k>=0)return'Cours '+(k+1)+' : le lien doit commencer par https://';
+ if(C.STATS.some(x=>!/^\d+$/.test(String(x))))return'Publications : les trois chiffres doivent être des nombres.';return''}
+id('bpub').onclick=()=>{const p=check();if(p){say(p,1);return}
+ if(!confirm('Publier les modifications sur drsmailaazza.com ?'))return;
+ guard(id('bpub'),'Publication…',async()=>{say('');
+ try{for(const f of Object.keys(photos)){const o=await gh('/contents/'+f+'?ref='+BR);
+   await gh('/contents/'+f,{method:'PUT',body:JSON.stringify({message:'Administration : nouvelle photo '+f,content:photos[f].split(',')[1],sha:o.sha,branch:BR})});delete photos[f]}
+  if(JSON.stringify(C)!==base){const n=build(src,C),r=await gh('/contents/app.js',{method:'PUT',body:JSON.stringify({message:'Administration : mise à jour du contenu',content:b64(enc(n)),sha,branch:BR})});
+   src=n;sha=r.content.sha;base=JSON.stringify(C)}
+  say('C’est publié. Le site se met à jour en 1 à 2 minutes ; rechargez la page du site pour voir le changement.')}
+ catch(x){say(x.message+(x.s===409||x.s===422?' Notez vos changements, déconnectez-vous et reconnectez-vous pour partir de la dernière version.':' Vos modifications restent enregistrées sur cet appareil.'),1)}
+ }).then(changed)};
+
+/* aperçu : la vraie page, avec le contenu modifié */
+for(const p in PAGES)id('pg').append(el('option',{value:p},PAGES[p]));
+async function prev(p){id('pg').value=p;try{let h=await(await fetch(p,{cache:'no-store'})).text();
+ const js=build(src,C)+"\ntry{setLang('"+lang+"')}catch(e){}\ndocument.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();const h=a.getAttribute('href');if(/^[a-z]+\\.html$/.test(h))parent.postMessage({page:h,lang:L},'*')}},true);";
+ h=h.replace('<head>',()=>'<head><base href="'+location.origin+'/">').replace('<script src="app.js"><\/script>',()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script>');
+ for(const f in photos)h=h.replaceAll('src="'+f+'"',()=>'src="'+photos[f]+'"');
+ id('pf').srcdoc=h}catch(e){id('dlg').close();say('L’aperçu n’a pas pu s’ouvrir. Réessayez.',1)}}
+const TABPAGE={textes:'index.html',cours:'teaching.html',pubs:'publications.html',videos:'sante.html',photos:'index.html',hist:'index.html'};
+id('bprev').onclick=()=>{id('dlg').showModal();prev(TABPAGE[tab])};
+id('pg').onchange=e=>prev(e.target.value);id('dx').onclick=()=>id('dlg').close();
+addEventListener('message',e=>{if(e.source===id('pf').contentWindow&&e.data&&PAGES[e.data.page]&&LG[e.data.lang]){lang=e.data.lang;prev(e.data.page)}});
+id('dlg').addEventListener('close',()=>{id('pf').srcdoc='';show(tab)});
+
+/* rubriques */
+const TX=[['Accueil',{kick:'Ligne au-dessus du nom',role:'Titre professionnel',tag:'Phrase d’accroche',sub:'Texte de présentation',b1:'Bouton 1',b2:'Bouton 2',chips:'Domaines'}],
+['À propos',{aff1:'Affiliation 1',aff2:'Affiliation 2',p1:'Présentation',h_app:'Titre du bloc 1',p2:'Texte du bloc 1',h_teach:'Titre du bloc 2',p3:'Texte du bloc 2',h_collab:'Titre du bloc 3',p4:'Texte du bloc 3'}],
+['Recherche',{r_sub:'Titre',r_intro:'Introduction',themes:'Thème',r_sel:'Titre de la liste',sel:'Point',r_collab_h:'Titre « collaborer »',r_collab:'Texte « collaborer »'}],
+['Publications',{p_title:'Titre',p_intro:'Introduction',p_note:'Note sous la liste'}],
+['BioMécanismes',{bio_sub:'Titre',bio_intro:'Introduction',rub:'Rubrique',soon:'Étiquette « bientôt »'}],
+['Santé et Nutrition, médias',{h_title:'Titre',h_sub:'Introduction',h_disc:'Avertissement',ig_title:'Titre Instagram',ig_sub:'Texte Instagram',m_title:'Titre des médias',m_sub:'Texte des médias'}],
+['Enseignement',{t_title:'Titre',t_sub:'Introduction',tsoon:'Texte sans lien de cours',tgo:'Bouton du cours'}],
+['Contact et pied de page',{c_title:'Titre',c_sub:'Texte',foot:'Pied de page'}]];
+const langs=()=>el('div',{className:'lg'},Object.keys(LG).map(l=>el('button',{type:'button',className:'b s',ariaPressed:String(l===lang),onclick:()=>{lang=l;show(tab)}},LG[l])));
+function move(a,i,d){const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]}
+function acts(a,i,name){return el('div',{className:'ac'},
+ Object.assign(btn('Monter',()=>{move(a,i,-1);redo()}),{disabled:i===0}),Object.assign(btn('Descendre',()=>{move(a,i,1);redo()}),{disabled:i===a.length-1}),
+ btn('Supprimer',()=>{if(confirm('Supprimer « '+name+' » ?')){a.splice(i,1);redo()}},'d'))}
+function redo(){changed();show(tab)}
+const V={
+textes(){const t=C.T[lang],o={dir:lang==='ar'?'rtl':'ltr'};
+ return[el('h2',{},'Textes'),el('p',{className:'lead'},'Choisissez une langue, puis modifiez les textes. Chaque langue se modifie séparément.'),langs(),
+ ...TX.map(([h,ks])=>el('details',{className:'card'},el('summary',{style:'cursor:pointer;font-weight:600;color:var(--navy)'},h),el('div',{style:'margin-top:16px'},Object.keys(ks).flatMap(k=>{const v=t[k];
+  if(k==='themes')return v.flatMap((x,i)=>[field('Thème '+(i+1)+', titre',x[0],n=>x[0]=n,o),field('Thème '+(i+1)+', texte',x[1],n=>x[1]=n,{...o,long:1})]);
+  if(Array.isArray(v))return v.map((x,i)=>field(ks[k]+' '+(i+1),x,n=>v[i]=n,o));
+  return field(ks[k],v,n=>t[k]=n,o)}))))]},
+cours(){const n=C.CL.length;
+ const sw=(i,j)=>{for(const l in LG)move(C.T[l].courses,i,j);move(C.CL,i,j);redo()};
+ return[el('h2',{},'Cours'),el('p',{className:'lead'},'Sans lien, le site affiche « Supports de cours bientôt disponibles » ou le texte équivalent.'),
+ ...C.CL.map((u,i)=>el('div',{className:'card'},el('h3',{},'Cours '+(i+1)),el('div',{className:'g2'},Object.keys(LG).map(l=>field('Nom ('+LG[l]+')',C.T[l].courses[i],v=>C.T[l].courses[i]=v,{dir:l==='ar'?'rtl':'ltr'}))),
+  field('Lien Google Classroom',u,v=>C.CL[i]=v.trim(),{ph:'https://classroom.google.com/c/…',dir:'ltr'}),
+  el('div',{className:'row'},Object.assign(btn('Monter',()=>sw(i,-1)),{disabled:!i}),Object.assign(btn('Descendre',()=>sw(i,1)),{disabled:i===n-1}),
+  btn('Supprimer',()=>{if(confirm('Supprimer « '+C.T.fr.courses[i]+' » ?')){for(const l in LG)C.T[l].courses.splice(i,1);C.CL.splice(i,1);redo()}},'d')))),
+ btn('Ajouter un cours',()=>{for(const l in LG)C.T[l].courses.push('');C.CL.push('');redo();id('view').querySelectorAll('.card:last-of-type input')[0]?.focus()},'p')]},
+pubs(){const doi=el('input',{id:'doi',placeholder:'10.1016/…',dir:'ltr'});
+ const add=btn('Ajouter',()=>guard(add,'Recherche…',async()=>{say('');const d=doi.value.trim().replace(/^(https?:\/\/)?(dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'');
+  if(!/^10\.\d{4,9}\/\S+$/.test(d)){say('Ce DOI n’a pas la bonne forme. Exemple : 10.1016/j.kjs.2026.100574',1);return}
+  if(C.PUBS.some(p=>(p.d||'').toLowerCase()===d.toLowerCase())){say('Cette publication est déjà dans la liste.',1);return}
+  try{const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(d));if(!r.ok)throw 0;const m=(await r.json()).message,x=new DOMParser();
+   const txt=s=>x.parseFromString(s||'','text/html').body.textContent.replace(/\s+/g,' ').trim(),au=(m.author||[]).map(a=>a.name||[a.given,a.family].filter(Boolean).join(' '));
+   const p={y:m.issued?.['date-parts']?.[0]?.[0]||new Date().getFullYear(),t:txt(m.title?.[0]),v:txt(m['container-title']?.[0]),d,c:0,ty:'article',a:au.length>6?[...au.slice(0,5),'+'+(au.length-5)+' more']:au};
+   const me=au.findIndex(a=>/aazza/i.test(a));if(me>=5&&au.length>6)p.a.splice(4,1,au[me]);
+   put(p);pq='';redo();say('Publication ajoutée : « '+p.t+' ». Vérifiez-la, puis publiez.')}
+  catch(e){say('Ce DOI n’a pas été trouvé. Vérifiez-le ou ajoutez la publication à la main.',1)}}),'p');
+ const put=p=>{const i=C.PUBS.findIndex(q=>q.y<=p.y);C.PUBS.splice(i<0?C.PUBS.length:i,0,p)};
+ const list=el('div',{className:'card'}),q=el('input',{id:'pq',type:'search',value:pq,oninput:e=>{pq=e.target.value;pn=20;fill()}});
+ function fill(){const f=pq.toLowerCase(),r=C.PUBS.filter(p=>(p.t+' '+p.v+' '+p.y).toLowerCase().includes(f));
+  list.replaceChildren(...r.slice(0,pn).map(p=>{const g=el('div',{className:'g'},el('b',{dir:'auto'},p.t||'(sans titre)'),el('div',{className:'sm'},p.y+' · '+p.v+(p.d?' · '+p.d:'')));
+   const it=el('div',{className:'it'},g,el('div',{className:'ac'},btn('Modifier',()=>edit(p,g)),btn('Supprimer',()=>{if(confirm('Supprimer « '+p.t+' » ?')){C.PUBS.splice(C.PUBS.indexOf(p),1);changed();fill()}},'d')));if(p===neu){neu=null;edit(p,g)}return it}),
+   ...(r.length?[]:['Aucun résultat']),...(r.length>pn?[btn('Afficher plus',()=>{pn+=20;fill()})]:[]))}
+ function edit(p,g){g.replaceChildren(field('Titre',p.t,v=>p.t=v,{long:1}),el('div',{className:'g2'},field('Revue',p.v,v=>p.v=v),field('Année',p.y,v=>p.y=+v||p.y,{type:'number'}),field('DOI',p.d||'',v=>p.d=v.trim(),{dir:'ltr'}),field('Citations',p.c,v=>p.c=+v||0,{type:'number'})),
+  field('Auteurs, séparés par un point-virgule',p.a.join('; '),v=>p.a=v.split(';').map(s=>s.trim()).filter(Boolean),{long:1}),btn('Terminé',()=>{C.PUBS.splice(C.PUBS.indexOf(p),1);put(p);changed();fill()}))}
+ let neu=null;fill();
+ return[el('h2',{},'Publications'),el('p',{className:'lead'},'Collez le DOI d’un article : le titre, la revue, l’année et les auteurs se remplissent seuls.'),
+ el('div',{className:'card'},el('label',{htmlFor:'doi'},'DOI de l’article'),el('div',{className:'row'},el('div',{className:'g'},doi),add,btn('Ajouter à la main',()=>{neu={y:new Date().getFullYear(),t:'',v:'',d:'',c:0,ty:'article',a:['Smail Aazza']};put(neu);pq=q.value='';pn=Math.max(pn,C.PUBS.indexOf(neu)+1);changed();fill()}))),
+ el('div',{className:'card'},el('h3',{},'Chiffres affichés'),el('div',{className:'g2'},['Travaux','Citations','Indice h'].map((l,i)=>field(l,C.STATS[i],v=>C.STATS[i]=/^\d+$/.test(v)?+v:v,{type:'number'})))),
+ el('div',{className:'f'},el('label',{htmlFor:'pq'},'Chercher dans la liste ('+C.PUBS.length+' publications)'),q),list]},
+videos(){const yt=s=>(s.trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})(?![\w-])/)||s.trim().match(/^([\w-]{11})$/)||[])[1],ig=s=>(s.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)/)||[])[1];
+ function sec(h,a,isIg){const u=el('input',{'aria-label':'Lien de la vidéo, '+h,placeholder:isIg?'https://www.instagram.com/reel/…':'https://www.youtube.com/…',dir:'ltr'}),t=isIg?null:el('input',{'aria-label':'Titre de la vidéo, '+h,placeholder:'Titre affiché',dir:'auto'});
+  return el('div',{className:'card'},el('h3',{},h+' ('+a.length+')'),el('div',{className:'row',style:'margin-bottom:10px'},el('div',{className:'g'},u),t&&el('div',{className:'g'},t),
+   btn('Ajouter',()=>{const v=(isIg?ig:yt)(u.value);if(!v){say('Ce lien n’est pas reconnu. Copiez le lien de la vidéo depuis '+(isIg?'Instagram.':'YouTube.'),1);return}
+    if(a.some(x=>(isIg?x:x[0])===v)){say('Cette vidéo est déjà dans la liste.',1);return}if(t&&!t.value.trim()){say('Écrivez aussi le titre de la vidéo.',1);return}
+    say('');a.unshift(isIg?v:[v,t.value.trim()]);redo()},'p')),
+   a.map((x,i)=>el('div',{className:'it'},isIg?null:el('img',{src:'https://i.ytimg.com/vi/'+x[0]+'/mqdefault.jpg',alt:'',loading:'lazy'}),
+    el('div',{className:'g'},isIg?el('a',{href:'https://www.instagram.com/reel/'+x+'/',target:'_blank',rel:'noopener'},'Reel '+x):field('Titre',x[1],v=>x[1]=v)),acts(a,i,isIg?x:x[1]))))}
+ return[el('h2',{},'Vidéos'),el('p',{className:'lead'},'Une nouvelle vidéo se place en premier. Vous pouvez ensuite changer l’ordre.'),sec('Interviews (accueil)',C.VID.media),sec('Vidéos courtes YouTube',C.VID.shorts),sec('Reels Instagram',C.IG,1)]},
+photos(){const one=(f,h,n)=>{const im=el('img',{className:'ph',src:photos[f]||f,alt:h}),i=el('input',{type:'file',accept:'image/*',id:'p-'+n,onchange:async e=>{const x=e.target.files[0];if(!x)return;
+  try{const b=await createImageBitmap(x),s=Math.min(b.width,b.height),z=Math.min(n,s),c=el('canvas',{width:z,height:z}),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,z,z);g.imageSmoothingQuality='high';g.drawImage(b,(b.width-s)/2,Math.max(0,(b.height-s)*.3),s,s,0,0,z,z);photos[f]=c.toDataURL('image/jpeg',.88);im.src=photos[f];say('');changed()}
+  catch(e){say('Cette image ne peut pas être lue. Essayez une photo JPG ou PNG.',1)}}});
+  return el('div',{className:'card'},el('h3',{},h),im,el('label',{htmlFor:'p-'+n},'Choisir une autre photo'),i)};
+ return[el('h2',{},'Photos'),el('p',{className:'lead'},'La photo est recadrée en carré et allégée automatiquement.'),el('div',{className:'g2'},one('photo.jpg','Portrait de l’accueil',800),one('photo-about.jpg','Photo « À propos »',720))]},
+hist(){const box=el('div',{className:'card'},'Chargement…');
+ gh('/commits?path=app.js&per_page=15&sha='+BR).then(l=>box.replaceChildren(...l.map((c,i)=>el('div',{className:'it'},el('div',{className:'g'},el('b',{},new Date(c.commit.author.date).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})),el('div',{className:'sm'},c.commit.message.split('\n')[0])),
+  i?el('div',{className:'ac'},btn('Reprendre cette version',async()=>{if(dirty()&&!confirm('Vos modifications non publiées seront remplacées. Continuer ?'))return;
+   try{C=parse((await getApp(c.sha)).src);changed();say('Version reprise. Vérifiez l’aperçu, puis publiez pour la remettre en ligne.')}catch(e){say(e.s!==undefined?e.message:'Cette version date d’avant la page d’administration et ne peut pas être reprise ici.',1)}})):el('span',{className:'sm'},'Version en ligne'))))).catch(e=>box.replaceChildren(e.message));
+ return[el('h2',{},'Historique'),el('p',{className:'lead'},'Pour annuler une erreur, reprenez une version précédente. Les photos ne sont pas concernées.'),box]}};
+const TABS={textes:'Textes',cours:'Cours',pubs:'Publications',videos:'Vidéos',photos:'Photos',hist:'Historique'};
+function show(t){if(!C)return;const same=t===tab,y=scrollY;tab=t;id('tabs').replaceChildren(...Object.keys(TABS).map(k=>el('button',{type:'button',role:'tab',ariaSelected:String(k===t),onclick:()=>{say('');show(k)}},TABS[k])));
+ const op=same?[...id('view').querySelectorAll('details')].map(d=>d.open):[];id('view').replaceChildren(...V[t]());id('view').querySelectorAll('details').forEach((d,i)=>d.open=op.length?op[i]:i===0);scrollTo(0,same?y:0)}
+showLogin();
+</script></body></html>
