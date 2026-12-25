@@ -137,3 +137,15 @@ html[lang=ar] .hrole{font-family:Cairo}
 
 .tch{display:block;margin-top:8px;font-size:12px;color:#6b7c88;text-decoration:underline}
 .tch:hover{color:var(--navy)}
+
+.xwrap{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:28px;align-items:start;margin-top:22px}
+.xmap svg{display:block;width:100%;height:auto}
+.xmap circle{fill:#d9480f;stroke:#fff;stroke-width:2}
+.xmap text{font:600 16px Inter,system-ui,sans-serif;fill:var(--navy);stroke:#fff;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+html[lang=ar] .xmap text{font-family:Cairo,sans-serif}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+@media (max-width:900px){.xwrap{grid-template-columns:1fr}.xmap{width:100%;max-width:480px;margin:0 auto}}
+.xc{display:flex;align-items:center;gap:12px;color:#0a7bbf;font-weight:600;margin-bottom:14px}
+.xc svg{width:42px;height:28px;border-radius:3px;box-shadow:0 0 0 1px rgba(11,58,91,.15)}
+.xp p{color:var(--mute)}
+.xp p+h3{margin-top:16px}
