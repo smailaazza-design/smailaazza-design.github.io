@@ -149,6 +149,7 @@ html[lang=ar] .xmap text{font-family:Cairo,sans-serif}
 .xc svg{width:42px;height:28px;border-radius:3px;box-shadow:0 0 0 1px rgba(11,58,91,.15)}
 .xp p{color:var(--mute)}
 .xp p+h3{margin-top:16px}
+.xp .xk{margin-top:6px;font-size:14.5px}
 
 .fh{margin-top:48px}
 .fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
