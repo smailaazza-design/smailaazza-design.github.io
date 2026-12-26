@@ -169,12 +169,14 @@ html[lang=ar] .xmap text{font-family:Cairo,sans-serif}
 #disp{margin-top:18px}
 #disp .dd{margin:14px 0}
 #disp .dm{margin:10px 0 0;color:var(--mute);font-size:14px}
-.dph{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-.dph figure{margin:0}
+.dph{display:grid;grid-template-columns:repeat(12,1fr);gap:22px 20px;margin-top:20px;align-items:start}
+.dph figure{margin:0;grid-column:span 6}
 .dph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 60%;border-radius:10px;border:1px solid var(--line);background:#f4f9fd}
-.dph figure:nth-child(3) img{object-position:top}
+.dph figure:nth-child(3){grid-column:span 5}
+.dph figure:nth-child(4){grid-column:span 7}
+.dph figure:nth-child(n+3) img{aspect-ratio:auto;height:auto}
 .dph figcaption{font-size:13.5px;color:var(--mute);line-height:1.4;margin-top:8px}
-@media (max-width:900px){.dph{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.dph figure:nth-child(n+3){grid-column:1/-1}}
 .fnote{font-size:13px;color:var(--mute);margin:16px 0 0}
 .fnote summary{cursor:pointer}
 @media (max-width:900px){.fwrap{grid-template-columns:minmax(0,1fr)}}
